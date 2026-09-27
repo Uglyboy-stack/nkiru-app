@@ -7,6 +7,7 @@
   color: var(--rose);
   background: rgba(168, 50, 74, 0.08);
   padding: 4px 8px;
+  border-radius: 999px;
 }
 
 .dash-shell {
@@ -29,24 +30,26 @@
   text-align: left;
   background: none;
   border: none;
+  border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 14px;
   color: var(--mauve);
   padding: 10px 12px;
   cursor: pointer;
   border-left: 2px solid transparent;
+  transition: all 0.2s ease;
 }
-.dash-nav-item:hover { color: var(--ink); }
+.dash-nav-item:hover { color: var(--ink); background: rgba(31,21,34,0.03); }
 .dash-nav-item.active {
   color: var(--ink);
   font-weight: 600;
   border-left-color: var(--rose);
-  background: rgba(168, 50, 74, 0.04);
+  background: rgba(168, 50, 74, 0.06);
 }
 
 .dash-content { flex: 1; padding: 32px 32px 60px; }
 
-.dash-title { font-family: 'Fraunces', serif; font-size: 26px; margin: 0 0 4px; }
+.dash-title { font-family: 'Fraunces', serif; font-size: 27px; letter-spacing: -0.01em; margin: 0 0 4px; }
 .dash-sub { color: var(--mauve); margin: 0 0 28px; font-size: 14px; }
 
 /* ---- Overview stat cards ---- */
@@ -58,9 +61,13 @@
 }
 .stat-card {
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: #fff;
-  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .stat-value {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 26px;
@@ -74,10 +81,14 @@
   justify-content: space-between;
   align-items: center;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 12px 16px;
   font-size: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.upcoming-row:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
 .upcoming-client { font-weight: 500; }
 .upcoming-meta { color: var(--mauve); font-size: 13px; }
 .status-chip {
@@ -85,7 +96,8 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  padding: 3px 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
 }
 .status-confirmed { background: rgba(75,123,98,0.12); color: var(--sage); }
 .status-pending { background: rgba(201,162,39,0.15); color: #96791d; }
@@ -97,10 +109,14 @@
   justify-content: space-between;
   align-items: center;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: #fff;
+  box-shadow: var(--shadow-sm);
   padding: 14px 18px;
   margin-bottom: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.service-manage-row:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
 .service-manage-info p { margin: 0; }
 .service-manage-name { font-weight: 500; }
 .service-manage-detail { color: var(--mauve); font-size: 13px; margin-top: 2px !important; }
@@ -108,34 +124,41 @@
 .icon-btn {
   background: none;
   border: 1px solid var(--line);
-  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
   font-size: 13px;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.2s ease;
 }
-.icon-btn:hover { border-color: rgba(31,21,34,0.35); }
+.icon-btn:hover { border-color: rgba(31,21,34,0.35); box-shadow: var(--shadow-sm); }
 .icon-btn.danger:hover { border-color: var(--rose); color: var(--rose); }
 
 .add-btn {
   margin-top: 12px;
-  background: var(--ink);
+  background: linear-gradient(135deg, var(--ink), #2d1f2e);
   color: var(--base);
   border: none;
-  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  padding: 11px 20px;
   font-size: 14px;
   cursor: pointer;
   font-family: inherit;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s ease;
 }
-.add-btn:hover { background: #322332; }
+.add-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
 
 .inline-form {
   border: 1px dashed var(--line);
+  border-radius: var(--radius);
   padding: 16px;
   margin-top: 12px;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr auto;
   gap: 10px;
   align-items: end;
+  background: rgba(31,21,34,0.015);
 }
 .inline-form label {
   display: block;
@@ -145,8 +168,9 @@
 }
 .inline-form input {
   width: 100%;
-  padding: 8px 10px;
+  padding: 9px 11px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 14px;
   box-sizing: border-box;
@@ -155,21 +179,26 @@
   background: var(--rose);
   color: var(--base);
   border: none;
-  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
   font-size: 14px;
   cursor: pointer;
-  height: 37px;
+  height: 39px;
+  box-shadow: 0 4px 12px rgba(168,50,74,0.3);
 }
 
 /* ---- Availability tab ---- */
 .avail-grid {
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: #fff;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
 .avail-day-row {
   display: flex;
   align-items: center;
-  padding: 12px 18px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--line);
 }
 .avail-day-row:last-child { border-bottom: none; }
@@ -178,21 +207,25 @@
 .avail-toggle {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--mauve);
   cursor: pointer;
+  transition: all 0.2s ease;
 }
+.avail-toggle:hover { box-shadow: var(--shadow-sm); }
 .avail-toggle.on {
   background: var(--sage);
   color: #fff;
   border-color: var(--sage);
+  box-shadow: 0 3px 8px rgba(75,123,98,0.35);
 }
 
 /* ---- Bookings tab ---- */
-.booking-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.booking-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); min-width: 620px; }
+.booking-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.booking-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); min-width: 620px; }
 .booking-table th {
   text-align: left;
   font-size: 12px;
@@ -208,14 +241,16 @@
   font-size: 14px;
 }
 .booking-table tr:last-child td { border-bottom: none; }
+.booking-table tr:hover td { background: rgba(31,21,34,0.015); }
 
 .booking-edit-row td { padding: 10px 16px; background: rgba(168,50,74,0.03); vertical-align: top; }
 .edit-input {
   display: block;
   width: 100%;
-  padding: 6px 8px;
+  padding: 7px 9px;
   margin-bottom: 4px;
   border: 1px solid var(--line);
+  border-radius: 6px;
   font-family: inherit;
   font-size: 13px;
   box-sizing: border-box;
@@ -245,14 +280,48 @@
 .login-shell {
   display: flex;
   justify-content: center;
-  padding: 64px 24px;
+  padding: 72px 24px;
 }
 .login-card {
   width: 100%;
-  max-width: 360px;
+  max-width: 380px;
   background: #fff;
   border: 1px solid var(--line);
-  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 36px;
+}
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.auth-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 10px 4px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mauve);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.auth-tab:hover { color: var(--ink); }
+.auth-tab.active { color: var(--rose); border-bottom-color: var(--rose); }
+.inline-link-btn {
+  background: none;
+  border: none;
+  color: var(--rose);
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
 }
 .login-label {
   display: block;
@@ -278,6 +347,7 @@
   padding: 12px 14px;
   background: rgba(201, 162, 39, 0.08);
   border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: var(--radius-sm);
 }
 .demo-creds-title {
   font-size: 11px;
@@ -306,3 +376,82 @@
   padding: 0;
 }
 .logout-link:hover { color: var(--rose); }
+
+/* ---- Billing ---- */
+.billing-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  max-width: 480px;
+}
+.billing-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.billing-plan-name { font-weight: 500; margin: 0 0 4px; }
+.billing-plan-price { font-family: 'IBM Plex Mono', monospace; font-size: 22px; margin: 0; }
+.billing-per { font-size: 13px; color: var(--mauve); font-family: 'Inter', sans-serif; }
+.billing-detail { color: var(--mauve); font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+.payment-note {
+  color: var(--mauve);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---- Settings ---- */
+.settings-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  max-width: 420px;
+}
+.settings-demo-note {
+  font-size: 13px;
+  color: #96791d;
+  background: rgba(201, 162, 39, 0.08);
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin: 0 0 16px;
+}
+.settings-status {
+  font-size: 13px;
+  color: var(--sage);
+  margin: 16px 0 0;
+  min-height: 18px;
+}
+.settings-status.settings-status-error { color: var(--rose); }
+
+/* ---- Live booking toast ---- */
+.live-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  left: 24px;
+  max-width: 340px;
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--base);
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.live-toast.show { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .live-toast { transition: opacity 0.01s linear; transform: none; }
+}
+@media (max-width: 420px) {
+  .live-toast { left: 16px; right: 16px; max-width: none; margin-left: 0; }
+}

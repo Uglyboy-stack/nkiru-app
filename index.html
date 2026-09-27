@@ -4,20 +4,38 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Nkiru — Book your next appointment</title>
+<meta name="description" content="Book trusted hairdressers, barbers, makeup artists, and lash & nail technicians near you — see real prices and available times, instantly." />
+<meta property="og:title" content="Nkiru — Book your next appointment" />
+<meta property="og:description" content="Book trusted hairdressers, barbers, makeup artists, and lash & nail technicians near you." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A8324A'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23FBF7F4'%3E%E2%9C%82%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
+  <a href="#app" class="skip-link">Skip to main content</a>
+
   <header class="site-header">
-    <span class="logo-icon">✂</span>
+    <span class="logo-icon" aria-hidden="true">✂</span>
     <span class="logo-text">Nkiru</span>
-    <a href="provider-landing.html" class="header-link">For Providers</a>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#" id="myBookingsLink" class="header-link">My Bookings</a>
+      <a href="#" id="savedLink" class="header-link">Saved</a>
+      <a href="provider-landing.html" class="header-link">For Providers</a>
+    </nav>
   </header>
 
   <main id="app"></main>
 
+  <footer class="site-footer">
+    <span class="logo-text" style="font-size:15px;">✂ Nkiru</span>
+    <span>Beauty & grooming appointments, made simple.</span>
+    <a href="provider-landing.html">For Providers</a>
+  </footer>
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="paystack-config.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
